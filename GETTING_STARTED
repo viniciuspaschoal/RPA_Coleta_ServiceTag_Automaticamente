@@ -1,0 +1,143 @@
+# 🧩 Requisitos
+
+### ✔ Python
+- **Python 3.8 ou superior**
+
+Verifique sua versão:
+
+```bash
+python --version
+
+✔ Google Chrome
+
+O caminho utilizado pelo bot é:
+
+C:\Program Files\Google\Chrome\Application\chrome.exe
+
+
+Se estiver diferente, ajuste no arquivo do script:
+
+CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+
+✔ Dependências Python
+
+O projeto utiliza:
+
+botcity-framework-core
+
+pyperclip
+
+pyautogui
+
+pandas
+
+Arquivo requirements.txt sugerido:
+
+botcity-framework-core
+pyperclip
+pyautogui
+pandas
+
+
+Instale tudo com:
+
+pip install -r requirements.txt
+
+🧩 Imagens necessárias (BotCity Studio)
+
+As seguintes imagens devem existir no projeto do BotCity:
+
+Nome da Imagem	Função
+dell_input	Campo onde a Service Tag é digitada
+dell_pesquisar	Botão “Pesquisar” (versão PT-BR do site da Dell)
+dell_search	Botão “Search” (versão EN-US do site da Dell)
+
+O código faz referência a elas assim:
+
+self.find("dell_input", matching=CONFIDENCE, waiting_time=1000)
+self.find("dell_pesquisar", matching=CONFIDENCE, waiting_time=4000)
+self.find("dell_search", matching=CONFIDENCE, waiting_time=4000)
+
+📄 Formato do arquivo tags.json
+
+O arquivo precisa seguir este padrão:
+
+{
+  "tags": [
+    "ABC1234",
+    "FD4C774",
+    "XYZ9876"
+  ]
+}
+
+
+Cada item será processado individualmente.
+
+▶️ Como executar o projeto
+1. Clone o repositório
+git clone https://github.com/seu-usuario/seu-repo.git
+cd seu-repo
+
+
+2. (Opcional) Criar ambiente virtual
+python -m venv venv
+
+Windows:
+venv\Scripts\activate
+
+
+3. Instalar as dependências
+pip install -r requirements.txt
+
+
+4. Ajustar o caminho do Chrome (se necessário)
+CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+
+
+5. Verificar se o arquivo tags.json está no formato correto
+
+
+6. Executar o bot
+python dell_warranty_bot.py
+
+
+O bot irá:
+
+Abrir o Chrome
+
+Processar cada Service Tag
+
+Extrair modelo e data de garantia
+
+Gerar Relatorio_Dell.xlsx
+
+Abrir o Excel automaticamente
+
+⚙️ Resumo técnico do funcionamento
+
+Acessa o site da Dell
+
+Localiza o campo com dell_input
+
+Digita a Service Tag
+
+Clica em Pesquisar (PT) ou Search (EN)
+
+Copia todo o conteúdo da página via Ctrl+A + Ctrl+C
+
+Extrai:
+
+Modelo (linha acima da Service Tag)
+
+Garantia (PT ou EN)
+
+Gera Excel com Pandas
+
+
+⚠️ Limitações
+
+Mudanças no layout da Dell podem exigir novas imagens
+
+Automação depende de resolução, zoom do navegador e idioma exibido
+
+RPA baseado em imagem é sensível a mudanças visuais
